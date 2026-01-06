@@ -1,0 +1,50 @@
+# Contexto para el Nuevo Proyecto: HypeLoop Admin Dashboard
+
+**Objetivo:** Crear un Dashboard Administrativo (Panel de Control) independiente para una Agencia de Growth Marketing llamada "HypeLoop".
+
+## 1. Contexto del Proyecto Existente (Landing Page)
+Ya existe una Landing Page funcionando (React + Vite) que captura "Leads" y los guarda en Supabase.
+El Dashboard debe conectarse a esa MISMA base de datos para leer y gestionar los contactos.
+
+## 2. Stack Tecnológico Preferido
+- **Frontend:** React + Vite.
+- **Estilos:** TailwindCSS.
+- **Base de Datos:** Supabase (Ya existente).
+- **Iconos:** Lucide React.
+
+## 3. Estética y Diseño (Brand Identity)
+El Dashboard debe mantener coherencia visual con la marca, pero optimizado para productividad.
+- **Tema:** Dark Mode (Fondo Negro / Gris Oscuro).
+- **Estilo:** "Glassmorphism" (Transparencias, bordes sutiles `white/10`).
+- **Colores de Acento (Gradientes):**
+  - Pink: `#FF0080` (aprox)
+  - Cyan: `#00FFFF` (aprox)
+  - Purple: `#7928CA` (aprox)
+- **Tipografía:** Sans-serif moderna (Inter/Roboto).
+
+## 4. Conexión a Base de Datos (Supabase)
+La tabla ya existe y se llama `leads`.
+**Estructura de la tabla `leads`:**
+- `id` (uuid, primary key)
+- `created_at` (timestamp)
+- `nombre_empresa` (text)
+- `whatsapp` (text)
+- `servicio_interes` (text) - Ej: 'Automatización', 'Branding', 'Videos'.
+- `mensaje` (text, nullable)
+- `estado` (text) - Default: 'nuevo'. Otros: 'contactado', 'cerrado'.
+
+**Importante:**
+- Necesitarás las variables de entorno `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` del proyecto original.
+- La tabla tiene RLS (Row Level Security). Es posible que necesites implementar Login (Supabase Auth) para leer los datos de forma segura, o configurar las políticas para permitir lectura.
+
+## 5. Requerimientos Funcionales del Dashboard
+1.  **Login:** Pantalla de acceso exclusivo para administradores.
+2.  **Vista de Tabla:** Ver todos los leads con columnas sortables (Fecha, Nombre, Servicio, Estado).
+3.  **Gestión:**
+    - Poder cambiar el `estado` de un lead (de 'nuevo' a 'contactado').
+    - Poder eliminar leads basura.
+4.  **KPIs Rápidos:** Unas tarjetas arriba mostrando "Total Leads", "Leads Hoy", "Servicio Más Solicitado".
+
+---
+*Instrucciones para el Agente:*
+Usa este contexto para construir la aplicación desde cero en una nueva carpeta/repositorio, enfocándote en la funcionalidad de gestión de datos y manteniendo la estética "Premium/Cyberpunk" de HypeLoop.
